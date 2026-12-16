@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -37,6 +38,7 @@ class MainActivity : ComponentActivity() {
 fun AboutScreen() {
     val context = LocalContext.current
     val buttonColor = Color(0xFF3F5B84)
+    val toastMessage = stringResource(R.string.not_implemented)
 
     Column(
         modifier = Modifier
@@ -46,7 +48,7 @@ fun AboutScreen() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Creado por Abraham Jimeno",
+            text = stringResource(R.string.created_by),
             fontSize = 24.sp
         )
 
@@ -54,7 +56,7 @@ fun AboutScreen() {
 
         Image(
             painter = painterResource(id = R.drawable.perfil),
-            contentDescription = "Avatar",
+            contentDescription = stringResource(R.string.author_avatar_desc),
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(130.dp)
@@ -68,30 +70,30 @@ fun AboutScreen() {
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Button(
-                onClick = { showToast(context, "Funcionalidad sin implementar") },
+                onClick = { showToast(context, toastMessage) },
                 colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                 modifier = Modifier.weight(1f)
             ) {
-                Text(text = "Ir al sitio web")
+                Text(text = stringResource(R.string.go_to_website))
             }
 
             Button(
-                onClick = { showToast(context, "Funcionalidad sin implementar") },
+                onClick = { showToast(context, toastMessage) },
                 colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                 modifier = Modifier.weight(1f)
             ) {
-                Text(text = "Obtener soporte")
+                Text(text = stringResource(R.string.get_support))
             }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(
-            onClick = { showToast(context, "Funcionalidad sin implementar") },
+            onClick = { showToast(context, toastMessage) },
             colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
             contentPadding = PaddingValues(horizontal = 32.dp, vertical = 10.dp)
         ) {
-            Text(text = "Volver")
+            Text(text = stringResource(R.string.back))
         }
     }
 }

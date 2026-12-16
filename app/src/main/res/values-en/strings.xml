@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Film library</string>
+    <string name="created_by">Created by Abraham Jimeno</string>
+    <string name="author_avatar_desc">Avatar</string>
+    <string name="go_to_website">Go to website</string>
+    <string name="get_support">Get support</string>
+    <string name="back">Back</string>
+    <string name="not_implemented">Feature not implemented</string>
+</resources>
