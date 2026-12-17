@@ -17,4 +17,6 @@
     <string name="cancel">Cancel</string>
     <string name="film_data">Film details</string>
     <string name="editing_film">Editing a film</string>
+    <string name="modified_film">Edited film</string>
+    <string name="edit_cancel">Cancelled edition</string>
 </resources>

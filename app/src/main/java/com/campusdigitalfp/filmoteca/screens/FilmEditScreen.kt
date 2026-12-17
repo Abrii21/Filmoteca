@@ -1,5 +1,6 @@
 package com.campusdigitalfp.filmoteca.screens
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -35,13 +36,23 @@ fun FilmEditScreen(navController: NavHostController) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Button(onClick = { navController.popBackStack() }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
+        Button(onClick = {
+            navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.set("edit_result", Activity.RESULT_OK)
+            navController.popBackStack()
+        }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
             Text(text = stringResource(R.string.save))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Button(onClick = { navController.popBackStack() }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
+        Button(onClick = {
+            navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.set("edit_result", Activity.RESULT_CANCELED)
+            navController.popBackStack()
+        }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
             Text(text = stringResource(R.string.cancel))
         }
     }
