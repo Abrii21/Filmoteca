@@ -21,7 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 
 @Composable
-fun FilmDataScreen(navController: NavHostController) {
+fun FilmDataScreen(navController: NavHostController, filmName: String) {
     val buttonColor = Color(0xFF3F5B84)
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -29,13 +29,16 @@ fun FilmDataScreen(navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = stringResource(R.string.film_data),
+            text = filmName,
             fontSize = 20.sp
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Button(onClick = { navController.navigate("data") }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
+        Button(onClick = {
+            val relatedFilm = if (filmName == "Película A") "Película B" else "Película A"
+            navController.navigate("data/$relatedFilm")
+        }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
             Text(text = stringResource(R.string.watch_related_film))
         }
 
@@ -56,5 +59,5 @@ fun FilmDataScreen(navController: NavHostController) {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun FilmDataScreenPreview() {
-    FilmDataScreen(navController = rememberNavController())
+    FilmDataScreen(navController = rememberNavController(), "Película A")
 }

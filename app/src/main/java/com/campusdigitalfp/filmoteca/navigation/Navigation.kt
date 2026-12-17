@@ -15,7 +15,12 @@ fun Navigation(){
     NavHost(navController = navController, startDestination = "list") {
         composable("list") { FilmListScreen(navController) }
         composable("about") { AboutScreen(navController) }
-        composable("data") { FilmDataScreen(navController) }
+        composable("data/{filmName}") { backStackEntry ->
+            val filmName = backStackEntry.arguments?.getString("filmName")
+            filmName?.let {
+                FilmDataScreen(navController, filmName)
+            }
+        }
         composable("edit") { FilmEditScreen(navController) }
     }
 }

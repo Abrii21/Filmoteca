@@ -27,13 +27,13 @@ fun FilmListScreen(navController: NavHostController) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Button(onClick = { navController.navigate("data") }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
+        Button(onClick = { navController.navigate("data/Película A") }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
             Text(text = stringResource(R.string.watch_film_a))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Button(onClick = { navController.navigate("data") }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
+        Button(onClick = { navController.navigate("data/Película B") }, colors = ButtonDefaults.buttonColors(containerColor = buttonColor),) {
             Text(text = stringResource(R.string.watch_film_b))
         }
 
