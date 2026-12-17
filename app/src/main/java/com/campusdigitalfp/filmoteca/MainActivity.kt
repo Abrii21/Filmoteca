@@ -1,6 +1,8 @@
 package com.campusdigitalfp.filmoteca
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -20,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,6 +42,7 @@ fun AboutScreen() {
     val context = LocalContext.current
     val buttonColor = Color(0xFF3F5B84)
     val toastMessage = stringResource(R.string.not_implemented)
+    val asunto = stringResource(R.string.issue_with_film_library)
 
     Column(
         modifier = Modifier
@@ -70,7 +74,7 @@ fun AboutScreen() {
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Button(
-                onClick = { showToast(context, toastMessage) },
+                onClick = { openWebPage("https://github.com/Abrii21/Filmoteca", context = context) },
                 colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                 modifier = Modifier.weight(1f)
             ) {
@@ -78,7 +82,7 @@ fun AboutScreen() {
             }
 
             Button(
-                onClick = { showToast(context, toastMessage) },
+                onClick = { sendEmail("ajimenonn@fpvirtualaragon.es", asunto, context ) },
                 colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                 modifier = Modifier.weight(1f)
             ) {
@@ -100,4 +104,18 @@ fun AboutScreen() {
 
 fun showToast(context: Context, message: String) {
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+}
+
+fun openWebPage(url: String, context: Context) {
+    val intent = Intent(Intent.ACTION_VIEW).apply {
+        data = url.toUri()
+    }
+    context.startActivity(intent)
+}
+
+fun sendEmail(email: String, asunto: String, context: Context) {
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = "mailto:$email?subject=${Uri.encode(asunto)}".toUri()
+    }
+    context.startActivity(intent)
 }

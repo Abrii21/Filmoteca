@@ -6,4 +6,5 @@
     <string name="get_support">Obtener soporte</string>
     <string name="back">Volver</string>
     <string name="not_implemented">Funcionalidad sin implementar</string>
+    <string name="issue_with_film_library">Incidencia con filmoteca</string>
 </resources>
