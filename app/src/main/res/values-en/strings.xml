@@ -15,4 +15,6 @@
     <string name="return_to_main">Return to the main page</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
+    <string name="film_data">Film details</string>
+    <string name="editing_film">Editing a film</string>
 </resources>

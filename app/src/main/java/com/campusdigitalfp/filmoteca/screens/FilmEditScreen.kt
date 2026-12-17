@@ -29,7 +29,7 @@ fun FilmEditScreen(navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Editando película",
+            text = stringResource(R.string.editing_film),
             fontSize = 20.sp
         )
 

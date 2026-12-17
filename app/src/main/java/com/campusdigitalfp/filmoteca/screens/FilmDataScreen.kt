@@ -29,7 +29,7 @@ fun FilmDataScreen(navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Datos de la película",
+            text = stringResource(R.string.film_data),
             fontSize = 20.sp
         )
 
