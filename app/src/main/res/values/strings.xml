@@ -7,4 +7,12 @@
     <string name="back">Volver</string>
     <string name="not_implemented">Funcionalidad sin implementar</string>
     <string name="issue_with_film_library">Incidencia con filmoteca</string>
+    <string name="watch_film_a">Ver película A</string>
+    <string name="watch_film_b">Ver película B</string>
+    <string name="about">Acerca de</string>
+    <string name="watch_related_film">Ver película relacionada</string>
+    <string name="edit_film">Editar película</string>
+    <string name="return_to_main">Volver a la principal</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

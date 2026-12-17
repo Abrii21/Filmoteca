@@ -7,4 +7,12 @@
     <string name="back">Back</string>
     <string name="not_implemented">Feature not implemented</string>
     <string name="issue_with_film_library">Issue with film library</string>
+    <string name="watch_film_a">Watch film A</string>
+    <string name="watch_film_b">Watch film B</string>
+    <string name="about">About</string>
+    <string name="watch_related_film">Watch related film</string>
+    <string name="edit_film">Edit film</string>
+    <string name="return_to_main">Return to the main page</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
 </resources>
