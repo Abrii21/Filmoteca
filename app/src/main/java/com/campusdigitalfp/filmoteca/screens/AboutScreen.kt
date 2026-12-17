@@ -15,9 +15,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,67 +41,94 @@ import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import com.campusdigitalfp.filmoteca.R
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(navController: NavHostController) {
     val context = LocalContext.current
     val buttonColor = Color(0xFF3F5B84)
-    val toastMessage = stringResource(R.string.not_implemented)
     val asunto = stringResource(R.string.issue_with_film_library)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = stringResource(R.string.created_by),
-            fontSize = 24.sp
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Image(
-            painter = painterResource(id = R.drawable.perfil),
-            contentDescription = stringResource(R.string.author_avatar_desc),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(130.dp)
-                .clip(CircleShape)
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Button(
-                onClick = { openWebPage("https://github.com/Abrii21/Filmoteca", context = context) },
-                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.go_to_website))
-            }
-
-            Button(
-                onClick = { sendEmail("ajimenonn@fpvirtualaragon.es", asunto, context ) },
-                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.get_support))
-            }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.app_name)) },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                            tint = Color.White
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = buttonColor,
+                    titleContentColor = Color.White
+                )
+            )
         }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = { navController.popBackStack() },
-            colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-            contentPadding = PaddingValues(horizontal = 32.dp, vertical = 10.dp)
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text(text = stringResource(R.string.back))
+            Text(
+                text = stringResource(R.string.created_by),
+                fontSize = 24.sp
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Image(
+                painter = painterResource(id = R.drawable.perfil),
+                contentDescription = stringResource(R.string.author_avatar_desc),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(130.dp)
+                    .clip(CircleShape)
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        openWebPage(
+                            "https://github.com/Abrii21/Filmoteca",
+                            context = context
+                        )
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = stringResource(R.string.go_to_website))
+                }
+
+                Button(
+                    onClick = { sendEmail("ajimenonn@fpvirtualaragon.es", asunto, context) },
+                    colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = stringResource(R.string.get_support))
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = { navController.popBackStack() },
+                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
+                contentPadding = PaddingValues(horizontal = 32.dp, vertical = 10.dp)
+            ) {
+                Text(text = stringResource(R.string.back))
+            }
         }
     }
 }
