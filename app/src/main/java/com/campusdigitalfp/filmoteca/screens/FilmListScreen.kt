@@ -160,7 +160,7 @@ fun FilmListScreen(navController: NavHostController) {
                                 onDismissRequest = { expandedMenu = false }
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("Añadir película") },
+                                    text = { Text(stringResource(R.string.add_film)) },
                                     leadingIcon = {
                                         Icon(
                                             imageVector = Icons.Default.Add,
