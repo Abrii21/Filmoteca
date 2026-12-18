@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,6 +49,7 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.components.FilmotecaHomeTopBar
 import com.campusdigitalfp.filmoteca.data.FilmDataSource
+import androidx.compose.ui.graphics.asImageBitmap
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,15 +95,27 @@ fun FilmDataScreen(navController: NavHostController, filmIndex: Int) {
                         .padding(16.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    Image(
-                        painter = painterResource(id = film.imageResId),
-                        contentDescription = film.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .weight(0.42f)
-                            .height(185.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                    )
+                    if (film.imageBitmap != null) {
+                        Image(
+                            bitmap = film.imageBitmap!!.asImageBitmap(),
+                            contentDescription = film.title,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .weight(0.42f)
+                                .height(185.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    } else {
+                        Image(
+                            painter = painterResource(id = film.imageResId),
+                            contentDescription = film.title,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .weight(0.42f)
+                                .height(185.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
 
                     Spacer(modifier = Modifier.width(16.dp))
 

@@ -54,6 +54,15 @@ import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.components.FilmotecaHomeTopBar
 import com.campusdigitalfp.filmoteca.data.FilmDataSource
 import android.util.Log
+import android.graphics.Bitmap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.graphics.asImageBitmap
+import android.graphics.ImageDecoder
+import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
+import androidx.activity.result.PickVisualMediaRequest
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -84,12 +93,36 @@ fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
     var genero by remember { mutableIntStateOf(film.genre) }
     var formato by remember { mutableIntStateOf(film.format) }
 
+    var capturedBitmap by remember { mutableStateOf<Bitmap?>(film.imageBitmap) }
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap: Bitmap? ->
+        if (bitmap != null) {
+            capturedBitmap = bitmap
+        }
+    }
+
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                val source = ImageDecoder.createSource(context.contentResolver, uri)
+                ImageDecoder.decodeBitmap(source)
+            } else {
+                MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+            }
+            capturedBitmap = bitmap
+        }
+    }
+
     fun saveAndReturn() {
         film.title = titulo
         film.director = director
         film.year = year
         film.imdbUrl = url
         film.imageResId = imagen
+        film.imageBitmap = capturedBitmap
         film.comments = comentarios
         film.genre = genero
         film.format = formato
@@ -138,20 +171,31 @@ fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Image(
-                        painter = painterResource(id = imagen),
-                        contentDescription = "Cartel de la película",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(90.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                    )
+                    if (capturedBitmap != null) {
+                        Image(
+                            bitmap = capturedBitmap!!.asImageBitmap(),
+                            contentDescription = "Cartel capturado",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(90.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    } else {
+                        Image(
+                            painter = painterResource(id = imagen),
+                            contentDescription = "Cartel de la película",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(90.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
-                            onClick = { /* TODO: Ejercicio 17 */ },
+                            onClick = { cameraLauncher.launch(null) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp),
                             colors = customButtonColors
@@ -162,7 +206,11 @@ fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
                             )
                         }
                         OutlinedButton(
-                            onClick = { /* TODO: Ejercicio 17 */ },
+                            onClick = {
+                                galleryLauncher.launch(
+                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                )
+                            },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = buttonColor)

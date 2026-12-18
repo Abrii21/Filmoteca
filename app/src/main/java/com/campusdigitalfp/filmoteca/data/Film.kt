@@ -1,8 +1,11 @@
 package com.campusdigitalfp.filmoteca.data
 
+import android.graphics.Bitmap
+
 data class Film(
     var id: Int = 0,
     var imageResId: Int = 0,
+    var imageBitmap: Bitmap? = null,
     var title: String? = null,
     var director: String? = null,
     var year: Int = 0,
