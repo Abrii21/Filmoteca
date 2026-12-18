@@ -94,7 +94,7 @@ fun FilmDataScreen(navController: NavHostController, filmName: String) {
             ) {
 
                 Image(
-                    painter = painterResource(id = R.drawable.cartel),
+                    painter = painterResource(id = R.drawable.cartel_harry_potter),
                     contentDescription = title,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier

@@ -1,14 +1,19 @@
 package com.campusdigitalfp.filmoteca.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -23,11 +28,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
+import com.campusdigitalfp.filmoteca.data.FilmDataSource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmListScreen(navController: NavHostController) {
     val buttonColor = Color(0xFF3F5B84)
+    val films = FilmDataSource.films
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -39,34 +47,25 @@ fun FilmListScreen(navController: NavHostController) {
             )
         }
     ) { innerPadding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
         ) {
-            Button(
-                onClick = { navController.navigate("data/Película A") },
-                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-            ) {
-                Text(text = stringResource(R.string.watch_film_a))
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Button(
-                onClick = { navController.navigate("data/Película B") },
-                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-            ) {
-                Text(text = stringResource(R.string.watch_film_b))
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Button(
-                onClick = { navController.navigate("about") },
-                colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-            ) {
-                Text(text = stringResource(R.string.about))
+            items(
+                items = films,
+                key = { it.id }
+            ) { film ->
+                Text(
+                    text = film.toString(),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            navController.navigate("data/${film.title}")
+                        }
+                        .padding(horizontal = 16.dp, vertical = 18.dp)
+                )
             }
         }
     }
