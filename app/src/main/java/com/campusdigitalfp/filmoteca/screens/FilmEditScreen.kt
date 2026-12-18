@@ -53,10 +53,12 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.components.FilmotecaHomeTopBar
 import com.campusdigitalfp.filmoteca.data.FilmDataSource
+import android.util.Log
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
+    val tag = "FilmEditScreen"
     val film = FilmDataSource.films[filmIndex]
 
     val buttonColor = Color(0xFF3F5B84)
@@ -92,6 +94,8 @@ fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
         film.genre = genero
         film.format = formato
 
+        Log.i(tag, "Cambios guardados para la película: '$titulo' (índice $filmIndex).")
+
         navController.previousBackStackEntry
             ?.savedStateHandle
             ?.set("edit_result", Activity.RESULT_OK)
@@ -99,6 +103,7 @@ fun FilmEditScreen(navController: NavHostController, filmIndex: Int) {
     }
 
     fun cancelAndReturn() {
+        Log.i(tag, "Cambios descartados para la película: '${film.title}' (índice $filmIndex).")
         navController.previousBackStackEntry
             ?.savedStateHandle
             ?.set("edit_result", Activity.RESULT_CANCELED)
