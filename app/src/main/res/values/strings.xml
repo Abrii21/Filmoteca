@@ -29,6 +29,7 @@
     <string name="select_photography">Seleccionar fotografía</string>
     <string name="gender">Género</string>
     <string name="format">Formato</string>
+    <string name="add_film">Añadir película</string>
     <string-array name="gender_list">
         <item>Acción</item>
         <item>Drama</item>
