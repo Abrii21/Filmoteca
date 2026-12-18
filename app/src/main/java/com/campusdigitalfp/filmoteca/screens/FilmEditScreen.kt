@@ -134,7 +134,6 @@ fun FilmEditScreen(navController: NavHostController) {
                 }
             }
 
-            // 2. Campo Título
             TextField(
                 value = titulo,
                 onValueChange = { titulo = it },
@@ -143,7 +142,6 @@ fun FilmEditScreen(navController: NavHostController) {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 3. Campo Director
             TextField(
                 value = director,
                 onValueChange = { director = it },
@@ -152,11 +150,9 @@ fun FilmEditScreen(navController: NavHostController) {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 4. Campo Año (numérico)
             TextField(
                 value = if (year == 0) "" else year.toString(),
                 onValueChange = { nuevoValor ->
-                    // Evita que la app falle si el usuario borra todo el campo
                     year = nuevoValor.filter { it.isDigit() }.toIntOrNull() ?: 0
                 },
                 label = { Text(stringResource(R.string.year)) },
@@ -165,7 +161,6 @@ fun FilmEditScreen(navController: NavHostController) {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 5. Campo Enlace a IMDB
             TextField(
                 value = url,
                 onValueChange = { url = it },
@@ -237,7 +232,10 @@ fun FilmEditScreen(navController: NavHostController) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
-                    onClick = { /* TODO: Ejercicio 17 */ },
+                    onClick = { navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("edit_result", Activity.RESULT_OK)
+                        navController.popBackStack() },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = buttonColor,
@@ -247,7 +245,10 @@ fun FilmEditScreen(navController: NavHostController) {
                     Text(stringResource(R.string.save))
                 }
                 Button(
-                    onClick = { /* TODO: Ejercicio 17 */ },
+                    onClick = { navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("edit_result", Activity.RESULT_CANCELED)
+                        navController.popBackStack() },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = buttonColor,
