@@ -36,6 +36,7 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.data.Film
 import com.campusdigitalfp.filmoteca.data.FilmDataSource
+import androidx.compose.foundation.lazy.itemsIndexed
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,14 +66,14 @@ fun FilmListScreen(navController: NavHostController) {
                     .weight(1f)
                     .fillMaxWidth()
             ) {
-                items(
+                itemsIndexed(
                     items = films,
-                    key = { it.id }
-                ) { film ->
+                    key = { _, film -> film.id }
+                ) { index, film ->
                     FilmItem(
                         film = film,
                         onClick = {
-                            navController.navigate("data/${film.title}")
+                            navController.navigate("data/${index}")
                         }
                     )
                 }

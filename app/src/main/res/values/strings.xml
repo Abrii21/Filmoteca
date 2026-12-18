@@ -27,6 +27,8 @@
     <string name="comments">Comentarios</string>
     <string name="capture_photography">Capturar fotografía</string>
     <string name="select_photography">Seleccionar fotografía</string>
+    <string name="gender">Género</string>
+    <string name="format">Formato</string>
     <string-array name="gender_list">
         <item>Acción</item>
         <item>Drama</item>
